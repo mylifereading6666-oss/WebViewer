@@ -40,11 +40,11 @@ a{color:#8dc4ff}
   <div class="nav"><button id="back" aria-label="戻る" disabled>←</button><button id="forward" aria-label="進む" disabled>→</button><button id="reload" aria-label="再読み込み">↻</button><button id="home" aria-label="ホーム">⌂</button></div>
   <form class="address-wrap" id="navform"><input class="address" id="address" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="URLまたは検索ワードを入力"><button class="go" type="submit">開く</button></form>
  </div>
- <div class="shortcuts"><span class="hint" id="status">準備完了 · URLを入力してWebを開けます</span><button id="cannot">表示できない場合</button></div>
+ <div class="shortcuts"><span class="hint" id="status">準備完了 · URLを入力してWebを開けます</span><button id="cannot">読み込みエラーが出た場合</button></div>
  <section class="viewport" aria-label="Webページ表示領域">
   <iframe id="viewer" title="Webページ" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-forms allow-scripts allow-same-origin allow-popups"></iframe>
   <div class="welcome" id="welcome"><div class="welcome-inner"><div class="orb">W</div><h2>Webを、Webの中で。</h2><p>上のアドレス欄にURLまたは検索ワードを入力してください。ページはこの画面内で開きます。</p><div class="examples"><button data-url="https://www.wikipedia.org/">Wikipedia</button><button data-url="https://example.com/">Example</button><button data-url="https://www.google.com/">Google</button></div></div></div>
-  <div class="blocked" id="blocked"><div><div class="block-icon">⊘</div><h2>このWebサイトは埋め込み禁止です</h2><p>このサイトの設定により、WebViewer内で表示できません。外部ブラウザへの移動は行いません。</p><button id="tryagain">再読み込み</button></div></div>
+  <div class="blocked" id="blocked"><div><div class="block-icon">⊘</div><h2>このWebサイトは埋め込み禁止です</h2><p>サイト側の埋め込み制限や、net::ERR_BLOCKED_BY_RESPONSE などの応答ブロックにより、WebViewer内で表示できない場合があります。外部ブラウザへの移動や制限の回避は行いません。</p><button id="tryagain">再読み込み</button></div></div>
  </section>
 </main>
 <footer><span>サーバー不要・登録不要・ダウンロード機能なし</span><span>表示可否はアクセス先Webサイトの設定に依存します</span></footer>
@@ -74,7 +74,7 @@ a{color:#8dc4ff}
  forward.addEventListener('click',()=>{if(index<historyList.length-1){index++;show(historyList[index],false)}});
  document.getElementById('reload').addEventListener('click',()=>{if(current){blocked.classList.remove('show');frame.src=current;status.textContent='再読み込み中…'}else{welcome.style.display='flex'}});
  document.getElementById('home').addEventListener('click',()=>{frame.src='about:blank';current='';address.value='';welcome.style.display='flex';blocked.classList.remove('show');status.textContent='ホーム';historyList=[];index=-1;sync()});
- document.getElementById('cannot').addEventListener('click',()=>{if(!current)return;blocked.classList.add('show');status.textContent='埋め込み禁止、または表示に対応していないサイトです'});
+ document.getElementById('cannot').addEventListener('click',()=>{if(!current)return;blocked.classList.add('show');status.textContent='埋め込み制限、または読み込みエラーの可能性があります'});
  document.getElementById('tryagain').addEventListener('click',()=>{blocked.classList.remove('show');if(current){frame.src=current;status.textContent='再読み込み中…'}});
  frame.addEventListener('load',()=>{if(current){status.textContent='ページを読み込みました（表示状態はサイト側の仕様に依存します）'}});
  sync();
